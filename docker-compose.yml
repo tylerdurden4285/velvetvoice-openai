@@ -1,0 +1,38 @@
+services:
+  velvetvoice:
+    build: .
+    image: velvetvoice-openai:latest
+    container_name: velvetvoice-openai
+    init: true
+    restart: unless-stopped
+    ports:
+      # Only this computer can reach it by default. Set VELVET_BIND=0.0.0.0 in .env
+      # to open it to your network (set VELVET_API_KEY too if you do).
+      - "${VELVET_BIND:-127.0.0.1}:${VELVET_PORT:-8890}:8890"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      DO_NOT_TRACK: "1"
+    volumes:
+      - velvet_models:/app/velvet_models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8890/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 300s
+    # Resource caps. Change them in .env to suit your machine.
+    mem_limit: ${VELVET_MEMORY:-2g}
+    cpus: ${VELVET_CPUS:-2}
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  velvet_models:

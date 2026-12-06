@@ -156,7 +156,7 @@ def create_app(engine_factory: Callable[[], Engine], api_key: str, default_voice
 def build_from_env() -> FastAPI:
     bundle = os.environ.get("VELVET_BUNDLE", "small")
     codec = os.environ.get("VELVET_CODEC", "48k")
-    threads = int(os.environ.get("VELVET_CPU_THREADS", "4"))
+    threads = int(os.environ.get("VELVET_CPU_THREADS", "2"))
     cache_dir = os.environ.get("VELVET_CACHE_DIR", os.path.join(os.path.dirname(__file__), "velvet_models"))
     return create_app(
         engine_factory=lambda: Engine(bundle, codec, threads, cache_dir),

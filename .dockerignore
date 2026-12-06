@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+venv
+velvet_models
+__pycache__
+.pytest_cache
+tests
+TODO.md
+*.mp3
+*.wav
+docker-compose.yml
+Dockerfile
