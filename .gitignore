@@ -1,0 +1,7 @@
+.env
+velvet_models/
+__pycache__/
+.pytest_cache/
+*.mp3
+*.wav
+TODO.md

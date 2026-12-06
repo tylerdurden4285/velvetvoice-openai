@@ -1,0 +1,4 @@
+velvet_tts @ git+https://github.com/ysharma3501/VelvetVoice.git
+fastapi
+uvicorn
+numpy

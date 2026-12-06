@@ -1,0 +1,11 @@
+# Copy to ~/.config/systemd/user/velvetvoice-openai.service and adjust the path.
+[Unit]
+Description=VelvetVoice OpenAI-compatible speech server
+
+[Service]
+ExecStart=%h/velvetvoice-openai/start.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
