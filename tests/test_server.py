@@ -106,6 +106,21 @@ def test_models_and_voices(engine):
         assert client.get("/health").json() == {"status": "ok"}
 
 
+def test_web_ui_served_without_key(engine):
+    with make_client(engine, required_key="test-key") as client:
+        r = client.get("/")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/html")
+    assert "v1/audio/speech" in r.text
+
+
+def test_voices_list_aliases(engine):
+    with make_client(engine) as client:
+        data = client.get("/v1/audio/voices").json()
+    assert "alloy" in data["aliases"]
+    assert "anna" not in data["aliases"]
+
+
 def test_atempo_chain():
     assert server.atempo_chain(1.5) == "atempo=1.5000"
     assert server.atempo_chain(4.0) == "atempo=2.0,atempo=2.0000"

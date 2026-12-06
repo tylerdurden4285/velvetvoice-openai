@@ -8,10 +8,11 @@ from typing import Callable, Optional
 
 import numpy as np
 from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel, Field
 
 MAX_INPUT_CHARS = 4096
+WEB_UI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static", "index.html")
 OPENAI_VOICES = (
     "alloy", "ash", "ballad", "coral", "echo", "fable",
     "onyx", "nova", "sage", "shimmer", "verse",
@@ -116,6 +117,10 @@ def create_app(engine_factory: Callable[[], Engine], api_key: str, default_voice
         if api_key and authorization != f"Bearer {api_key}":
             raise HTTPException(status_code=401, detail="Invalid API key")
 
+    @app.get("/", include_in_schema=False)
+    def web_ui() -> FileResponse:
+        return FileResponse(WEB_UI)
+
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok"}
@@ -127,7 +132,11 @@ def create_app(engine_factory: Callable[[], Engine], api_key: str, default_voice
 
     @app.get("/v1/audio/voices", dependencies=[Depends(check_key)])
     def voices() -> dict:
-        return {"voices": get_engine().voices + list(OPENAI_VOICES), "default": default_voice}
+        return {
+            "voices": get_engine().voices + list(OPENAI_VOICES),
+            "aliases": list(OPENAI_VOICES),
+            "default": default_voice,
+        }
 
     @app.post("/v1/audio/speech", dependencies=[Depends(check_key)])
     def speech(req: SpeechRequest) -> Response:

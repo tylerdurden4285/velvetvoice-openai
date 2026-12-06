@@ -2,10 +2,15 @@
 
 An OpenAI-compatible text-to-speech server for [VelvetVoice](https://github.com/ysharma3501/VelvetVoice). Any app that speaks to OpenAI's `/v1/audio/speech` endpoint can use VelvetVoice instead by changing its base URL. It runs on CPU; no GPU needed.
 
+## Web UI
+
+Open `http://127.0.0.1:8890/` in a browser to type text, pick a voice, set the speed and format, then play or download the result. The page needs no build step or extra packages. If `VELVET_API_KEY` is set, enter the key under "API key" on the page; it stays in that browser tab only.
+
 ## Endpoints
 
 | Method | Path | Purpose |
 |---|---|---|
+| GET | `/` | Web UI |
 | POST | `/v1/audio/speech` | Generate speech (OpenAI request format) |
 | GET | `/v1/audio/voices` | List available voices |
 | GET | `/v1/models` | List accepted model names |
