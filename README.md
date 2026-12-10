@@ -178,7 +178,36 @@ git pull
 docker compose up -d --build
 ```
 
-The model weights stay in the `velvet_models` volume. To pull a newer VelvetVoice release as well, rebuild without the cache: `docker compose build --no-cache && docker compose up -d`.
+The model weights stay in the `velvet_models` volume.
+
+### VelvetVoice version
+
+VelvetVoice is locked to commit [`5207936`](https://github.com/ysharma3501/VelvetVoice/commit/5207936520146cd2501cfb238fc994652a57f8fc) in `requirements.txt`, so a change upstream never reaches your install by surprise. Updating this project does not move you past that commit unless the lock itself has moved.
+
+### Trying the latest VelvetVoice (at your own risk)
+
+Newer versions are untested with this server and may break it.
+
+1. In `requirements.txt`, delete the `@5207936...` part at the end of the `velvet_tts` line, leaving `.git` as the end. To try one particular version instead, replace the long code after `@` with that commit's.
+2. Reinstall.
+
+   With Docker:
+
+   ```bash
+   docker compose build --no-cache
+   docker compose up -d
+   ```
+
+   Without Docker, then restart the server:
+
+   ```bash
+   ./venv/bin/pip install --force-reinstall --no-deps "$(grep '^velvet_tts' requirements.txt)"
+   ./venv/bin/pip install -r requirements.txt
+   ```
+
+3. Generate a short clip to check it still works.
+
+To go back to the locked version, run `git checkout requirements.txt` and repeat step 2.
 
 ## Troubleshooting
 
