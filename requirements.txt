@@ -1,4 +1,4 @@
-velvet_tts @ git+https://github.com/ysharma3501/VelvetVoice.git
+velvet_tts @ git+https://github.com/ysharma3501/VelvetVoice.git@5207936520146cd2501cfb238fc994652a57f8fc
 fastapi
 uvicorn
 numpy
